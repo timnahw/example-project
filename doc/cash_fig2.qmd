@@ -1,0 +1,29 @@
+---
+title: "Cash Holdings: Figure 2 Replication"
+subtitle: "Opler, Pinkowitz, Stulz, and Williamson (1999)"
+format: pdf
+execute:
+  echo: false
+---
+```{python}
+import pickle
+import matplotlib.pyplot as plt
+plt.show()
+
+with open('../output/cash_results.pickle', 'rb') as f:
+    results = pickle.load(f)
+```
+
+## Small Firms (Real Assets $90--110M)
+```{python}
+#| fig-cap: "Median cash-to-assets ratio, small firms"
+results['fig2_small']
+```
+
+\newpage
+
+## Large Firms (Real Assets $900M--$1.1B)
+```{python}
+#| fig-cap: "Median cash-to-assets ratio, large firms"
+results['fig2_large']
+```
